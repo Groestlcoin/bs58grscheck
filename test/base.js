@@ -1,15 +1,15 @@
-var tape = require('tape')
-var Buffer = require('safe-buffer').Buffer
-var createBlakeHash = require('blake-hash')
-var bs58grscheckBase = require('../base')
-var { hexToBytes } = require('hashes-grs/utils')
+import tape from 'tape'
+import { Buffer } from 'safe-buffer'
+import createBlakeHash from 'blake-hash'
+import bs58grscheckBase from '../src/esm/base.js'
+import { hexToBytes } from 'hashes-grs/utils'
 
 function blake256x2 (buffer) {
   buffer = createBlakeHash('blake256').update(Buffer.from(buffer)).digest()
   return Uint8Array.from(createBlakeHash('blake256').update(buffer).digest())
 }
 
-var bs58grscheck = bs58grscheckBase(blake256x2)
+const bs58grscheck = bs58grscheckBase(blake256x2)
 
 tape('custom checksum function (blake256x2)', function (t) {
   const address = 'DsRLWShUQexhKE1yRdpe2kVH7fmULcEUFDk'

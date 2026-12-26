@@ -1,21 +1,23 @@
 # bs58grscheck
 
-A straight forward implementation of base58grscheck extending upon bs58.
+A straightforward implementation of Base58Check encoding for Groestlcoin, extending upon `bs58`.
 
+Groestlcoin uses a double Groestl-512 checksum truncated to 32 bytes. In `hashes-grs`, `groestl256()` returns the first 256 bits (32 bytes) of Groestl-512, so `groestl256(groestl512(payload))` is Groestl-512 applied twice and truncated to 32 bytes. The first 4 bytes of that result are used as the Base58 checksum.
 
 ## Example
 
 ```javascript
-var bs58grscheck = require('bs58grscheck')
+import bs58grscheck from 'bs58grscheck'
 
-var decoded = bs58grscheck.decode('5KNSiE1em23byTDTToLyd6aBbqKdSZsvG4iQkMwYuxvc7MeHSke')
+const decoded = bs58grscheck.decode('5KNSiE1em23byTDTToLyd6aBbqKdSZsvG4iQkMwYuxvc7MeHSke')
 
 console.log(decoded)
-// => <Buffer 80 cc b6 a4 01 f2 5a 90 59 8e 85 16 3f fd 1b 29 67 2f a8 59 1b da ef 18 a3 4f f1 e8 eb 8b 75 98 de>
+// => Uint8Array(34) [ 0x80, 0xcc, 0xb6, ... ]
 
 console.log(bs58grscheck.encode(decoded))
 // => 5KNSiE1em23byTDTToLyd6aBbqKdSZsvG4iQkMwYuxvc7MeHSke
 ```
 
+`decode()` returns a `Uint8Array`; `encode()` accepts a `Uint8Array`, `Buffer`, or array of bytes.
 
 ## LICENSE [MIT](LICENSE)
