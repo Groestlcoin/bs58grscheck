@@ -1,6 +1,6 @@
 {
   "name": "bs58grscheck",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "A straightforward implementation of base58-check encoding",
   "keywords": [
     "base",
@@ -40,7 +40,7 @@
     "unit": "tape test/*.js"
   },
   "dependencies": {
-    "hashes-grs": "1.2.0",
+    "hashes-grs": "^1.2.0",
     "bs58": "^5.0.0"
   },
   "devDependencies": {
